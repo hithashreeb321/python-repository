@@ -1,0 +1,26 @@
+from flask import Flask, render_template, request, redirect, url_for
+
+app = Flask(__name__)
+
+@app.route("/", methods=["GET", "POST"])
+def login():
+    error = ""
+
+    if request.method == "POST":
+        username = request.form.get("username")
+        password = request.form.get("password")
+        role = request.form.get("role")
+
+        if role == "librarian" and username == "librarian" and password == "library123":
+            return "Librarian Login Successful!"
+
+        elif role == "student" and username == "student1" and password == "student123":
+            return "Student Login Successful!"
+
+        else:
+            error = "Invalid username, password or role!"
+
+    return render_template("login.html", error=error)
+
+if __name__ == "__main__":
+    app.run(debug=True)
